@@ -1,0 +1,531 @@
+{
+  "schema_version": "1.0.0",
+  "observed_on": "2026-12-01",
+  "usage": "Curated link references. Local code, templates, hosted data and runtime permissions have their own rights and approval boundaries.",
+  "capabilities": [
+    {
+      "id": "apify-awesome-skills",
+      "outcome": "discover-capabilities",
+      "name": "apify/awesome-skills",
+      "source_url": "https://github.com/apify/awesome-skills",
+      "commit": "7618fce4f0f53fd386ae976720c0b7aaf6658d0d",
+      "license": {
+        "id": "Apache-2.0",
+        "evidence_url": "https://github.com/apify/awesome-skills/blob/7618fce4f0f53fd386ae976720c0b7aaf6658d0d/LICENSE",
+        "status": "pinned-license-file-read",
+        "blob_sha": "8effb33b6996f6db058161cfe48b01e1f614e726"
+      },
+      "status": "reviewed",
+      "maintenance": {
+        "last_change": "2026-11-24T18:29:12Z",
+        "checked_on": "2026-12-01",
+        "status": "revision-observed"
+      },
+      "execution_methods": [
+        "Agent Skills"
+      ],
+      "dependencies": [
+        "Compatible agent host",
+        "Apify Actors"
+      ],
+      "data_requirements": "Use-case prompts and permitted inputs.",
+      "security": {
+        "status": "surface-reviewed",
+        "notes": "Review each linked skill and Actor separately. Root license does not establish linked runtime or dataset rights."
+      }
+    },
+    {
+      "id": "mcpc",
+      "outcome": "discover-capabilities",
+      "name": "apify/mcpc",
+      "source_url": "https://github.com/apify/mcpc",
+      "commit": "b243cf9364189f04e05658eb524753eab724e170",
+      "license": {
+        "id": "Apache-2.0",
+        "evidence_url": "https://github.com/apify/mcpc/blob/b243cf9364189f04e05658eb524753eab724e170/LICENSE",
+        "status": "pinned-license-file-read",
+        "blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+      },
+      "status": "reviewed",
+      "maintenance": {
+        "last_change": "2026-12-01T10:33:25Z",
+        "checked_on": "2026-12-01",
+        "status": "revision-observed"
+      },
+      "execution_methods": [
+        "MCP CLI"
+      ],
+      "dependencies": [
+        "Node.js",
+        "MCP server",
+        "Credential store for authenticated connections"
+      ],
+      "data_requirements": "Server URL, allowed discovery requests and credentials when needed.",
+      "security": {
+        "status": "surface-reviewed",
+        "notes": "Enumerate tools and scopes in an isolated environment before enabling writes or loading server-supplied skill text."
+      }
+    },
+    {
+      "id": "apify-mcp",
+      "outcome": "acquire-web-evidence",
+      "name": "apify/apify-mcp-server",
+      "source_url": "https://github.com/apify/apify-mcp-server",
+      "commit": "2faf8e3fa93c021252dbff1f8c58fe5dd761cebf",
+      "license": {
+        "id": "MIT",
+        "evidence_url": "https://github.com/apify/apify-mcp-server/blob/2faf8e3fa93c021252dbff1f8c58fe5dd761cebf/LICENSE.md",
+        "status": "pinned-license-file-read",
+        "blob_sha": "a1497c18d547083cf361eb5c44bdea6c7372c4c2"
+      },
+      "status": "reviewed",
+      "maintenance": {
+        "last_change": "2026-11-30T15:57:41Z",
+        "checked_on": "2026-12-01",
+        "status": "revision-observed"
+      },
+      "execution_methods": [
+        "Hosted OAuth MCP or local stdio"
+      ],
+      "dependencies": [
+        "Node 22+ for local server",
+        "Apify account for runs"
+      ],
+      "data_requirements": "Allowed Actor list, inputs, scoped credential and spending ceiling.",
+      "security": {
+        "status": "surface-reviewed",
+        "notes": "Allowlist Actors and tools. Keep chargeable runs outside metadata discovery."
+      }
+    },
+    {
+      "id": "apify-n8n-node",
+      "outcome": "execute-workflows",
+      "name": "apify/n8n-nodes-apify",
+      "source_url": "https://github.com/apify/n8n-nodes-apify",
+      "commit": "7e8da5d8cdee0fdc78a2f2bed562f392541d82c2",
+      "license": {
+        "id": "MIT",
+        "evidence_url": "https://github.com/apify/n8n-nodes-apify/blob/7e8da5d8cdee0fdc78a2f2bed562f392541d82c2/LICENSE.md",
+        "status": "pinned-license-file-read",
+        "blob_sha": "1e4b3a6e245384b89f24f2aef5e3f8e7fa1f4d23"
+      },
+      "status": "reviewed",
+      "maintenance": {
+        "last_change": "2026-12-01T10:48:02Z",
+        "checked_on": "2026-12-01",
+        "status": "revision-observed"
+      },
+      "execution_methods": [
+        "n8n community node"
+      ],
+      "dependencies": [
+        "Compatible n8n instance",
+        "Apify credential",
+        "Node/npm for development"
+      ],
+      "data_requirements": "Actor/task ID and bounded request plus dataset mapping.",
+      "security": {
+        "status": "surface-reviewed",
+        "notes": "Review node permissions and pin the version. HTTP Request is the stage-one comparator."
+      }
+    },
+    {
+      "id": "n8n-official-skills",
+      "outcome": "execute-workflows",
+      "name": "n8n-io/skills",
+      "source_url": "https://github.com/n8n-io/skills",
+      "commit": "626f50fdf2934116eea2c5469339e03d2d524e83",
+      "license": {
+        "id": "Apache-2.0",
+        "evidence_url": "https://github.com/n8n-io/skills/blob/626f50fdf2934116eea2c5469339e03d2d524e83/LICENSE",
+        "status": "pinned-license-file-read",
+        "blob_sha": "c87e50b21d7195576cfda86509960d9f80a1d3bd"
+      },
+      "status": "reviewed",
+      "maintenance": {
+        "last_change": "2026-11-11T09:51:45Z",
+        "checked_on": "2026-12-01",
+        "status": "revision-observed"
+      },
+      "execution_methods": [
+        "Agent Skills with instance MCP"
+      ],
+      "dependencies": [
+        "n8n 2.2+ according to README",
+        "Instance MCP to operate workflows"
+      ],
+      "data_requirements": "Workflow spec, instance URL and approved scope.",
+      "security": {
+        "status": "surface-reviewed",
+        "notes": "Contains lifecycle hooks. Read before enabling an instance connection or an agent hook."
+      }
+    },
+    {
+      "id": "n8n-community-skills",
+      "outcome": "execute-workflows",
+      "name": "czlonkowski/n8n-skills",
+      "source_url": "https://github.com/czlonkowski/n8n-skills",
+      "commit": "ecdeca6f760b56bb1b11c0a7c961f11b69cb87d5",
+      "license": {
+        "id": "MIT",
+        "evidence_url": "https://github.com/czlonkowski/n8n-skills/blob/ecdeca6f760b56bb1b11c0a7c961f11b69cb87d5/LICENSE",
+        "status": "pinned-license-file-read",
+        "blob_sha": "2561fe8b8c63dc3b4819c9bacc695ce84ca84095"
+      },
+      "status": "reviewed",
+      "maintenance": {
+        "last_change": "2026-11-18T12:38:18Z",
+        "checked_on": "2026-12-01",
+        "status": "revision-observed"
+      },
+      "execution_methods": [
+        "Agent Skills and Claude Code plugin"
+      ],
+      "dependencies": [
+        "Compatible host",
+        "Community n8n MCP for tool-dependent steps"
+      ],
+      "data_requirements": "Workflow specs, node data and execution diagnostics.",
+      "security": {
+        "status": "surface-reviewed",
+        "notes": "Contains workflow hooks. Review hooks, notice attribution and exact required permissions."
+      }
+    },
+    {
+      "id": "n8n-community-mcp",
+      "outcome": "execute-workflows",
+      "name": "czlonkowski/n8n-mcp",
+      "source_url": "https://github.com/czlonkowski/n8n-mcp",
+      "commit": "c8e7e467d48a7e98b967796d38ab9ae2a3542658",
+      "license": {
+        "id": "MIT",
+        "evidence_url": "https://github.com/czlonkowski/n8n-mcp/blob/c8e7e467d48a7e98b967796d38ab9ae2a3542658/LICENSE",
+        "status": "pinned-license-file-read",
+        "blob_sha": "2eeea8b3c11c62001ccc2c1bb3e6dd852f7f7dad"
+      },
+      "status": "reviewed",
+      "maintenance": {
+        "last_change": "2026-11-27T14:52:47Z",
+        "checked_on": "2026-12-01",
+        "status": "revision-observed"
+      },
+      "execution_methods": [
+        "Local or hosted MCP"
+      ],
+      "dependencies": [
+        "Compatible runtime",
+        "n8n Public API for instance actions"
+      ],
+      "data_requirements": "Node queries or scoped private instance credentials.",
+      "security": {
+        "status": "surface-reviewed",
+        "notes": "Documentation mode and instance mode have different authority. Review telemetry and disable production mutation access."
+      }
+    },
+    {
+      "id": "n8n-zie-workflows",
+      "outcome": "execute-workflows",
+      "name": "Zie619/n8n-workflows",
+      "source_url": "https://github.com/Zie619/n8n-workflows",
+      "commit": "94007c1445d9258a7da116646b79473e7c7c3282",
+      "license": {
+        "id": "MIT",
+        "evidence_url": "https://github.com/Zie619/n8n-workflows/blob/94007c1445d9258a7da116646b79473e7c7c3282/LICENSE",
+        "status": "pinned-license-file-read",
+        "blob_sha": "22da9d2c2622af80c833cbd0e6c40ee6f92859a9"
+      },
+      "status": "reviewed",
+      "maintenance": {
+        "last_change": "2026-06-24T14:16:03Z",
+        "checked_on": "2026-12-01",
+        "status": "revision-observed"
+      },
+      "execution_methods": [
+        "Read workflow JSON as reference"
+      ],
+      "dependencies": [
+        "n8n for isolated execution",
+        "Per-workflow nodes and credentials"
+      ],
+      "data_requirements": "Mock event payloads and provider config where applicable.",
+      "security": {
+        "status": "surface-reviewed",
+        "notes": "Verify each template's origin and permissions, strip outbound nodes and review expressions, code and dependencies."
+      }
+    },
+    {
+      "id": "n8n-enes-templates",
+      "outcome": "execute-workflows",
+      "name": "enescingoz/awesome-n8n-templates",
+      "source_url": "https://github.com/enescingoz/awesome-n8n-templates",
+      "commit": "827110332c21cbe000ab13f6d292d5adb1f1f8db",
+      "license": {
+        "id": "CC-BY-4.0",
+        "evidence_url": "https://github.com/enescingoz/awesome-n8n-templates/blob/827110332c21cbe000ab13f6d292d5adb1f1f8db/LICENSE",
+        "status": "pinned-license-file-read",
+        "blob_sha": "574e61fc819c220e4e4da0ca7b5ad46422bfcd61"
+      },
+      "status": "reviewed",
+      "maintenance": {
+        "last_change": "2026-09-12T13:00:32Z",
+        "checked_on": "2026-12-01",
+        "status": "revision-observed"
+      },
+      "execution_methods": [
+        "Read workflow JSON as reference"
+      ],
+      "dependencies": [
+        "n8n for isolated execution",
+        "Per-workflow nodes and credentials"
+      ],
+      "data_requirements": "Mock payloads and source attribution.",
+      "security": {
+        "status": "surface-reviewed",
+        "notes": "Confirm attribution and upstream template rights; review webhook, code, community node and outbound effects."
+      }
+    },
+    {
+      "id": "n8n-ai-starter",
+      "outcome": "execute-workflows",
+      "name": "n8n-io/self-hosted-ai-starter-kit",
+      "source_url": "https://github.com/n8n-io/self-hosted-ai-starter-kit",
+      "commit": "662bd8892476b41d9084417a569cc84013354674",
+      "license": {
+        "id": "Apache-2.0",
+        "evidence_url": "https://github.com/n8n-io/self-hosted-ai-starter-kit/blob/662bd8892476b41d9084417a569cc84013354674/LICENSE",
+        "status": "pinned-license-file-read",
+        "blob_sha": "6f8b2bf16eb4ad3045385c008f91359d81f9815d"
+      },
+      "status": "reviewed",
+      "maintenance": {
+        "last_change": "2026-07-23T11:28:09Z",
+        "checked_on": "2026-12-01",
+        "status": "revision-observed"
+      },
+      "execution_methods": [
+        "Docker Compose reference"
+      ],
+      "dependencies": [
+        "Container runtime",
+        "n8n, vector database and model dependencies"
+      ],
+      "data_requirements": "Synthetic workflow inputs.",
+      "security": {
+        "status": "surface-reviewed",
+        "notes": "Components retain their own licenses. Review exposed ports, defaults and access controls before any use."
+      }
+    },
+    {
+      "id": "mcp-registry",
+      "outcome": "discover-capabilities",
+      "name": "modelcontextprotocol/registry",
+      "source_url": "https://registry.modelcontextprotocol.io/",
+      "commit": "e7178ca54d8fede85cb68685ec89b4f59d10e189",
+      "license": {
+        "id": "Apache-2.0 AND MIT AND CC-BY-4.0",
+        "evidence_url": "https://github.com/modelcontextprotocol/registry/blob/e7178ca54d8fede85cb68685ec89b4f59d10e189/LICENSE",
+        "status": "pinned-license-file-read",
+        "blob_sha": "4a93985763241755401a10678395303de4e720ba"
+      },
+      "status": "reviewed",
+      "maintenance": {
+        "last_change": "2026-11-30T14:16:57Z",
+        "checked_on": "2026-12-01",
+        "status": "revision-observed"
+      },
+      "execution_methods": [
+        "Read registry API or public directory"
+      ],
+      "dependencies": [
+        "HTTP client"
+      ],
+      "data_requirements": "Server name, version and pagination cursor.",
+      "security": {
+        "status": "surface-reviewed",
+        "notes": "License transition with mixed file provenance. Registry listings are metadata and grant no permission or trust in server binaries."
+      }
+    },
+    {
+      "id": "firecrawl",
+      "outcome": "acquire-web-evidence",
+      "name": "firecrawl/firecrawl",
+      "source_url": "https://github.com/firecrawl/firecrawl",
+      "commit": "bdb4b8769a14aafb8af3d49fa19bee761820bc10",
+      "license": {
+        "id": "AGPL-3.0",
+        "evidence_url": "https://github.com/firecrawl/firecrawl/blob/bdb4b8769a14aafb8af3d49fa19bee761820bc10/LICENSE",
+        "status": "pinned-license-file-read",
+        "blob_sha": "c3670aecd9a8bce47d9be8daa62811a99b809113"
+      },
+      "status": "reviewed",
+      "maintenance": {
+        "last_change": "2026-12-01T05:23:53Z",
+        "checked_on": "2026-12-01",
+        "status": "revision-observed"
+      },
+      "execution_methods": [
+        "Hosted API or self-hosted library"
+      ],
+      "dependencies": [
+        "API credentials or reviewed self-host stack"
+      ],
+      "data_requirements": "Public or permitted pages, scrape formats and crawl cap.",
+      "security": {
+        "status": "surface-reviewed",
+        "notes": "Review AGPL obligations for self-hosted modifications, retention, output rights and external-content isolation."
+      }
+    },
+    {
+      "id": "crawlee",
+      "outcome": "acquire-web-evidence",
+      "name": "apify/crawlee",
+      "source_url": "https://github.com/apify/crawlee",
+      "commit": "8287f4a14376d73b84d76f808f212028e607d9c5",
+      "license": {
+        "id": "Apache-2.0",
+        "evidence_url": "https://github.com/apify/crawlee/blob/8287f4a14376d73b84d76f808f212028e607d9c5/LICENSE.md",
+        "status": "pinned-license-file-read",
+        "blob_sha": "8effb33b6996f6db058161cfe48b01e1f614e726"
+      },
+      "status": "reviewed",
+      "maintenance": {
+        "last_change": "2026-12-01T14:06:40Z",
+        "checked_on": "2026-12-01",
+        "status": "revision-observed"
+      },
+      "execution_methods": [
+        "Node library"
+      ],
+      "dependencies": [
+        "Node.js",
+        "HTTP or browser runtime as configured"
+      ],
+      "data_requirements": "Allowlisted public/owned URLs and selectors.",
+      "security": {
+        "status": "surface-reviewed",
+        "notes": "Use reviewed handlers and allowed targets; browser mode raises operational surface."
+      }
+    },
+    {
+      "id": "playwright",
+      "outcome": "acquire-web-evidence",
+      "name": "microsoft/playwright",
+      "source_url": "https://github.com/microsoft/playwright",
+      "commit": "a85d39ca318200ecdb7b2991b91aceff14f9241f",
+      "license": {
+        "id": "Apache-2.0",
+        "evidence_url": "https://github.com/microsoft/playwright/blob/a85d39ca318200ecdb7b2991b91aceff14f9241f/LICENSE",
+        "status": "pinned-license-file-read",
+        "blob_sha": "df112373eb2e23e459bf93ec412be1764dc5a38b"
+      },
+      "status": "reviewed",
+      "maintenance": {
+        "last_change": "2026-12-01T17:16:35Z",
+        "checked_on": "2026-12-01",
+        "status": "revision-observed"
+      },
+      "execution_methods": [
+        "Scripted browser"
+      ],
+      "dependencies": [
+        "Supported Node.js runtime",
+        "Browser binaries"
+      ],
+      "data_requirements": "Owned fixture or authorized page and selected DOM fields.",
+      "security": {
+        "status": "surface-reviewed",
+        "notes": "Use an isolated context and no personal session for generic acquisition."
+      }
+    },
+    {
+      "id": "yt-dlp",
+      "outcome": "analyze-video-evidence",
+      "name": "yt-dlp/yt-dlp",
+      "source_url": "https://github.com/yt-dlp/yt-dlp",
+      "commit": "72a28cf0ef9e4d7a73af4baaa8c33fce63f6c3a5",
+      "license": {
+        "id": "Unlicense",
+        "evidence_url": "https://github.com/yt-dlp/yt-dlp/blob/72a28cf0ef9e4d7a73af4baaa8c33fce63f6c3a5/LICENSE",
+        "status": "pinned-license-file-read",
+        "blob_sha": "68a49daad8ff7e35068f2b7a97d643aab440eaec"
+      },
+      "status": "reviewed",
+      "maintenance": {
+        "last_change": "2026-12-01T06:21:04Z",
+        "checked_on": "2026-12-01",
+        "status": "revision-observed"
+      },
+      "execution_methods": [
+        "Local CLI on permitted media"
+      ],
+      "dependencies": [
+        "Python and media dependencies for certain operations"
+      ],
+      "data_requirements": "Owned or expressly authorized media URI.",
+      "security": {
+        "status": "surface-reviewed",
+        "notes": "Review distribution-specific dependency licenses and media rights. Keep out of the default collection path."
+      }
+    },
+    {
+      "id": "n8n-http",
+      "outcome": "execute-workflows",
+      "name": "n8n-io/n8n",
+      "source_url": "https://github.com/n8n-io/n8n",
+      "commit": "83ae5f21b6074a5c2d2d87089f7d5ac79b392035",
+      "license": {
+        "id": "LicenseRef-n8n-Sustainable-Use",
+        "evidence_url": "https://github.com/n8n-io/n8n/blob/83ae5f21b6074a5c2d2d87089f7d5ac79b392035/LICENSE.md",
+        "status": "pinned-license-file-read",
+        "blob_sha": "f85f59baa906530c26cee26e0c9ddd6bd5f86dbd"
+      },
+      "status": "reviewed",
+      "maintenance": {
+        "last_change": "2026-12-01T16:14:36Z",
+        "checked_on": "2026-12-01",
+        "status": "revision-observed"
+      },
+      "execution_methods": [
+        "n8n HTTP Request and existing schedules"
+      ],
+      "dependencies": [
+        "Existing n8n instance"
+      ],
+      "data_requirements": "Mock payload or permitted workflow input, isolated credential if required.",
+      "security": {
+        "status": "surface-reviewed",
+        "notes": "Review underlying fair-code/Enterprise terms for distribution or embedding. Use restricted execution scopes."
+      }
+    },
+    {
+      "id": "skills-sh",
+      "outcome": "discover-capabilities",
+      "name": "vercel-labs/skills",
+      "source_url": "https://skills.sh/",
+      "commit": "6de9f49a6025650df82d05dabae7a0a5c3f254ad",
+      "license": {
+        "id": "MIT",
+        "evidence_url": "https://github.com/vercel-labs/skills/blob/6de9f49a6025650df82d05dabae7a0a5c3f254ad/LICENSE",
+        "status": "pinned-license-file-read",
+        "blob_sha": "eabe3008f6c0275929faa8b07d406e82717648cc"
+      },
+      "status": "reviewed",
+      "maintenance": {
+        "last_change": "2026-12-01T08:02:03Z",
+        "checked_on": "2026-12-01",
+        "status": "revision-observed"
+      },
+      "execution_methods": [
+        "Read skills.sh directory; optional separate CLI"
+      ],
+      "dependencies": [
+        "Browser or HTTP reader"
+      ],
+      "data_requirements": "Skill slug, source repo and exact revision.",
+      "security": {
+        "status": "surface-reviewed",
+        "notes": "Popularity and listing status are discovery signals. Link source licenses and avoid installer execution."
+      }
+    }
+  ]
+}

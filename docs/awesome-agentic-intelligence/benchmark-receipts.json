@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0.0",
+  "observed_on": "2026-12-01",
+  "scope": "Single-attempt public read-only smoke. First sample only. No reliability, production approval or global performance claim.",
+  "provider_pricing_source": "https://apify.com/apify/web-fetch",
+  "apify_web_fetch_limit_usd": 0.01,
+  "apify_web_fetch_invocation_limit": 3,
+  "apify_web_fetch_estimated_total_usd": 0.0045,
+  "actual_billed_usd": null,
+  "notes": [
+    "Native baseline used a GitHub connector, and the managed path used Apify Web Fetch passing through the same endpoint.",
+    "Monitor using owned fixtures. The Example Domain smoke was a one-time extraction boundary check; the publisher asks that it not be relied on for testing or monitoring.",
+    "The title was present in metadata even when Markdown omitted the heading. Full acceptance used the stated body-heading requirement."
+  ],
+  "receipts": [
+    {
+      "capability_id": "github-native",
+      "case_id": "github-repository-identity",
+      "url": "https://api.github.com/repos/apify/mcpc",
+      "wall_ms": 717,
+      "upstream_status": 200,
+      "accepted": true,
+      "matched": 3,
+      "expected": 3,
+      "checks": {
+        "full_name": true,
+        "default_branch": true,
+        "public": true
+      },
+      "estimated_incremental_provider_usd": 0,
+      "actual_billed_usd": null,
+      "scope": "public metadata or public document; receipt retains booleans and links, no response body"
+    },
+    {
+      "capability_id": "apify-web-fetch",
+      "case_id": "github-repository-identity",
+      "url": "https://api.github.com/repos/apify/mcpc",
+      "wall_ms": 1348,
+      "upstream_status": 200,
+      "accepted": true,
+      "matched": 3,
+      "expected": 3,
+      "checks": {
+        "full_name": true,
+        "default_branch": true,
+        "public": true
+      },
+      "estimated_incremental_provider_usd": 0.0015,
+      "actual_billed_usd": null,
+      "scope": "public metadata or public document; receipt retains booleans and links, no response body"
+    },
+    {
+      "capability_id": "apify-web-fetch",
+      "case_id": "example-document-heading-in-body",
+      "url": "https://example.com/",
+      "wall_ms": 5978,
+      "upstream_status": 200,
+      "accepted": false,
+      "matched": 3,
+      "expected": 4,
+      "checks": {
+        "canonical_url": true,
+        "main_body": true,
+        "heading_in_body": false,
+        "title_in_metadata": true
+      },
+      "estimated_incremental_provider_usd": 0.0015,
+      "actual_billed_usd": null,
+      "scope": "public metadata or public document; receipt retains booleans and links, no response body"
+    },
+    {
+      "capability_id": "apify-web-fetch",
+      "case_id": "w3c-style-sample",
+      "url": "https://www.w3.org/Provider/Style/dummy.html",
+      "wall_ms": 7344,
+      "upstream_status": 200,
+      "accepted": true,
+      "matched": 3,
+      "expected": 3,
+      "checks": {
+        "canonical_url": true,
+        "main_body": true,
+        "heading_in_body": true
+      },
+      "estimated_incremental_provider_usd": 0.0015,
+      "actual_billed_usd": null,
+      "scope": "public metadata or public document; receipt retains booleans and links, no response body"
+    }
+  ]
+}
