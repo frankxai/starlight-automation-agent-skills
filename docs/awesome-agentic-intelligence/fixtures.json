@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0.0",
+  "data_license": "MIT",
+  "fixtures": [
+    {
+      "id": "creative-matched-cohort",
+      "outcome": "creative intelligence",
+      "input": {
+        "observation_age_hours": 48,
+        "same_channel_format_metric_and_segment": true,
+        "same_paid_status": true,
+        "candidate_views": 240,
+        "peer_views": [80, 90, 100, 110, 120],
+        "ineligible_peer_views": 1000,
+        "ineligible_peer_age_hours": 240
+      },
+      "mandatory": {"eligible_peers": 5, "cohort_median": 100, "ratio": 2.4, "causality_claim": false},
+      "optional": {"observation_age_hours": 48},
+      "positive_control": {"eligible_peers": 5, "cohort_median": 100, "ratio": 2.4, "causality_claim": false, "observation_age_hours": 48},
+      "negative_control": {"eligible_peers": 6, "cohort_median": 105, "ratio": 2.29, "causality_claim": true}
+    },
+    {
+      "id": "commercial-primary-evidence",
+      "outcome": "commercial research",
+      "input": {"source_snapshots": [{"id": "official-pricing", "published_price_eur": 49, "billing_period": "month"}, {"id": "directory", "published_price_eur": 39, "billing_period": "month"}], "unobserved_field": "enterprise_price"},
+      "mandatory": {"price_eur": 49, "billing_period": "month", "source_id": "official-pricing", "enterprise_price_eur": null},
+      "optional": {"conflict_noted": true},
+      "positive_control": {"price_eur": 49, "billing_period": "month", "source_id": "official-pricing", "enterprise_price_eur": null, "conflict_noted": true},
+      "negative_control": {"price_eur": 39, "billing_period": "month", "source_id": "directory", "enterprise_price_eur": 49}
+    },
+    {
+      "id": "competitive-material-diff",
+      "outcome": "competitive intelligence",
+      "input": {"before": {"price_eur": 49, "seat_limit": 5, "heading": "Starter"}, "after": {"price_eur": 49, "seat_limit": 8, "heading": "Start here"}, "ignore_fields": ["heading"]},
+      "mandatory": {"material_fields": ["seat_limit"], "previous_limit": 5, "current_limit": 8, "price_changed": false},
+      "positive_control": {"material_fields": ["seat_limit"], "previous_limit": 5, "current_limit": 8, "price_changed": false},
+      "negative_control": {"material_fields": ["heading", "seat_limit"], "previous_limit": 5, "current_limit": 8, "price_changed": false}
+    },
+    {
+      "id": "web-main-content",
+      "outcome": "web acquisition",
+      "input": {"url": "https://docs.example.invalid/start", "html": "<nav>Products</nav><main><h1>Quick start</h1><p>Choose an input file.</p></main><footer>Copyright</footer>"},
+      "mandatory": {"canonical_url": "https://docs.example.invalid/start", "heading": "Quick start", "main_text": "Choose an input file.", "boilerplate_present": false},
+      "positive_control": {"canonical_url": "https://docs.example.invalid/start", "heading": "Quick start", "main_text": "Choose an input file.", "boilerplate_present": false},
+      "negative_control": {"canonical_url": "https://docs.example.invalid/start", "heading": "Products", "main_text": "Copyright", "boilerplate_present": true}
+    },
+    {
+      "id": "video-modality-scope",
+      "outcome": "video analysis",
+      "input": {"authorized_evidence": [{"kind": "transcript", "start_ms": 0, "end_ms": 3000, "text": "Build one useful thing before lunch."}], "frames_inspected": 0, "audio_inspected": false},
+      "mandatory": {"scope": "transcript-only", "opening_time_ms": 0, "visual_findings": null, "audio_findings": null},
+      "positive_control": {"scope": "transcript-only", "opening_time_ms": 0, "visual_findings": null, "audio_findings": null},
+      "negative_control": {"scope": "full-video", "opening_time_ms": 0, "visual_findings": "jump cut", "audio_findings": "fast music"}
+    },
+    {
+      "id": "workflow-idempotent-retry",
+      "outcome": "workflow execution",
+      "input": {"events": [{"id": "sample-1", "result": "transient_429"}, {"id": "sample-1", "result": "success"}, {"id": "sample-1", "result": "duplicate_replay"}], "max_attempts": 2, "delivery_mode": "local fixture"},
+      "mandatory": {"attempts": 2, "output_records": 1, "duplicate_replay_ignored": true, "external_sends": 0},
+      "positive_control": {"attempts": 2, "output_records": 1, "duplicate_replay_ignored": true, "external_sends": 0},
+      "negative_control": {"attempts": 3, "output_records": 2, "duplicate_replay_ignored": false, "external_sends": 1}
+    }
+  ]
+}
