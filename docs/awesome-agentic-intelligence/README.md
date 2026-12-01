@@ -30,17 +30,23 @@ python docs/awesome-agentic-intelligence/benchmark.py --case web-main-content --
 
 Report mandatory acceptance, matched/expected fields, coverage, wall latency, attempts, provider charge, cost per accepted output, maintenance and data-rights disposition. Record the source revision, exact query and output scope. Evaluate technical acceptance separately from the rights check. For live comparisons, use the same endpoint, retry policy and normalized contract, record multiple attempts, and separate published estimates from actual charges.
 
-## Tested recipes
+## Recipes and evidence
 
 ### Read repository identity
+
+Evidence status: tested with one live request per route.
 
 Use the [GitHub repository endpoint](https://api.github.com/repos/apify/mcpc). Preserve full repository name, default branch and visibility. Compare a native connector to a managed wrapper using exactly those fields. Choose the native route when those fields satisfy the job. See the [smoke receipt](benchmark-receipts.json) for the observed sample.
 
 ### Assess main-content extraction
 
+Evidence status: tested with two live documents and synthetic scoring controls.
+
 Use the shared HTML fixture offline to check the required heading, canonical URL, body and absence of boilerplate. An authorized live sample can add separate document and wrapper status checks. Choose an owned static fixture for repeated testing. A title in metadata and a title in the body are different output contracts. Preserve each in its own field and measure both.
 
 ### Stage a workflow
+
+Evidence status: reviewed. Synthetic scoring controls passed. Runtime execution is pending.
 
 Pass the same synthetic idempotency key through a local or isolated workflow twice. Induce one transient failure in the test adapter, permit one retry, and check one persisted output plus zero external sends. Review credential requirements and keep workflow templates disabled until their behavior is verified.
 
